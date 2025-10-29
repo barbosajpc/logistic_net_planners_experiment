@@ -579,9 +579,13 @@ def solve_problem(problem_file, debug=False):
             print(f"  Horizonte: {horizon_found}")
             print(f"  Nós de extração: {planner.nodes_expanded}")
             print(f"  Tamanho do plano: {len(plan)} ações")
-            print(f"\nPlano:")
-            for i, action in enumerate(plan, 1):
-                print(f"  {i}. {action}")
+            
+            if not plan:
+                print("\nObjetivo já satisfeito no estado inicial. Nenhuma ação necessária.")
+            else:
+                print(f"\nPlano:")
+                for i, action in enumerate(plan, 1):
+                    print(f"  {i}. {action}")
             break
         else:
             if debug:
@@ -592,7 +596,6 @@ def solve_problem(problem_file, debug=False):
         print(f"  Tempo: {elapsed:.4f}s")
 
     return plan, elapsed, horizon_found if plan else max_horizon
-
 
 if __name__ == "__main__":
     import sys
